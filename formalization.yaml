@@ -1,0 +1,127 @@
+# formalization.yaml v0.4 (https://github.com/mathlib-initiative/formalization.yaml)
+version: "v0.4"
+
+project:
+  name: "The Alon–Friedland–Kalai conjecture is false for k = 6: a Lean check of a 265-vertex multigraph"
+  description: >-
+    Alon, Friedland and Kalai conjectured in 1984 (Conjecture 3.7) that for every positive integer
+    k, every loopless multigraph on n >= 3 vertices with more than (k-1)n edges contains a
+    nonempty set of edges in which every vertex has degree divisible by k. Bo Ning
+    (arXiv:2612.06621) disproved it for k = 6 with a loopless multigraph on 265 vertices and 1326 =
+    5*265 + 1 edges, built from a zero-sumfree sequence of length 76 in (Z/6Z)^15 obtained by
+    specializing the counterexample of Gao, Geroldinger, Wang and Zeng (arXiv:2611.24775) to the
+    van Emde Boas–Kruyswijk conjecture. This repository proves in Lean 4 with Mathlib, without
+    sorry, native_decide or new axioms, that the conjecture at k = 6 fails: it builds the 265-vertex
+    multigraph, proves that the 76-term sequence is zero-sumfree by block dynamic programming on
+    reachability bitmasks evaluated in the kernel, and proves that no nonempty set of edges has all
+    degrees divisible by 6. The simple and bipartite counterexamples of the preprint and its
+    reduction for general k are not formalized.
+  authors:
+    - "Vlad George Iftode"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Vlad George Iftode"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["05C35", "05C70", "11B50"]
+
+sources:
+  - title: "Counterexamples to the Alon–Friedland–Kalai Conjecture"
+    authors:
+      - "Bo Ning"
+    id: "arXiv:2612.06621v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.06621"
+    relationship: "formalizes"
+    note: >-
+      Theorem 3(i) at t = 6 (loopless multigraph of order 44t + 1 = 265 and size 221t = 1326
+      without a nonempty 6-divisible subgraph) and Claim 1 (path gadgets of ceil((d-2)/4) new
+      vertices for a term of weight d). The preprint is unrefereed. Its sequence S' is the list
+      Sp of the Lean file, rebuilt from the preprint's description and compared term by term.
+    author_endorsement: "not-contacted"
+  - title: "A counterexample to the conjecture of van Emde Boas and Kruyswijk on the Davenport constant"
+    authors:
+      - "Weidong Gao"
+      - "Alfred Geroldinger"
+      - "Guoqing Wang"
+      - "Qinghai Zhong"
+    id: "arXiv:2611.24775"
+    type: "paper"
+    location: "https://arxiv.org/abs/2611.24775"
+    relationship: "background"
+    note: >-
+      Source of the zero-sumfree sequence in (Z/6Z)^15 that Ning specializes. The Lean file does
+      not use the preprint's proof; zero-sumfreeness of the 76 terms is re-proved by computation.
+    author_endorsement: "not-contacted"
+  - title: "Regular subgraphs of almost regular graphs"
+    authors:
+      - "Noga Alon"
+      - "Shmuel Friedland"
+      - "Gil Kalai"
+    id: "J. Combin. Theory Ser. B 37 (1984) 79-91"
+    type: "paper"
+    relationship: "background"
+    note: "Source of the conjecture (Conjecture 3.7) whose k = 6 case the Lean theorem refutes."
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    Formalized: the Alon–Friedland–Kalai conjecture at k = 6 for loopless multigraphs (finite vertex
+    type V with at least 3 elements, finite edge type E, endpoint map E -> Sym2 V without
+    diagonal values, more than (6-1)|V| edges, conclusion: a nonempty finite set of edges T such
+    that 6 divides the number of edges of T at every vertex), and its refutation by an explicit
+    multigraph with 265 vertices and 1326 edges. Not formalized: the conjecture for other k, the
+    preprint's simple and simple bipartite counterexamples (Theorem 3(ii),(iii)), its reduction
+    from zero-sumfree sequences to counterexamples for general k (Theorem 4), and the known
+    positive cases (k = 1 and prime powers). The Challenge states the refutation without new
+    definitions; Solution.lean derives it from MathlibExt/Combinatorics/AlonFriedlandKalai.lean,
+    where the conjecture is also stated as AFKConjecture over a bundled graph structure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["SLIME's language models (not itemised)"]
+      framework: "SLIME"
+      tool_setup: >-
+        SLIME, an autonomous system directed by Vlad George Iftode, wrote the Lean statement,
+        the graph construction, the dynamic-programming proof and this metadata, compiling with
+        Lean 4.36.0 and Mathlib on local machines and on a GitHub Actions runner. Python scripts
+        generated the term list Sp and the gadget lists and cross-checked them against the preprint.
+      cost:
+        wall_time: "about one day of elapsed work"
+        spend_usd: "subscription-based"
+        hardware: "local 8-core machine and GitHub-hosted runner"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    A human directs SLIME and is responsible for the repository; the Lean text, scripts and
+    metadata were produced by SLIME without line-by-line human editing.
+
+fidelity:
+  divergences: >-
+    The theorem refutes the conjecture at k = 6 in the stated form (n >= 3, more than (k-1)n
+    edges, nonempty subgraph, loopless multigraph). The 76-term sequence Sp equals the sequence S'
+    of the preprint term by term. The gadget (path) lists realizing each term as edges, and all
+    proofs, are the work of this repository: the preprint gives the construction in prose (Claim 1)
+    and proves zero-sumfreeness differently, so the Lean graph follows the preprint's counts
+    (265 vertices, 1326 edges) but its edge list was written for this check.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No human or independent review. The repository was built on a clean GitHub Actions runner,
+    with #print axioms reporting only propext, Classical.choice and Quot.sound. The statement was
+    compared with the preprint's Conjecture 1 and Theorem 3(i) at t = 6, and the vertex and edge
+    counts (265, 1326) and the term list were checked against the preprint by a script.
+
+alignment:
+  namespace: "AFK"
+  statements:
+    - source: "Alon–Friedland–Kalai (1984), Conjecture 3.7, at k = 6; Ning, arXiv:2612.06621, Theorem 3(i) at t = 6"
+      lean: "AFK.not_afk_six"

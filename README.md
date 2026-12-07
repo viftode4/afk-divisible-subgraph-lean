@@ -14,6 +14,10 @@ The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·26
 - `no_divisible`: no nonempty set of edges has all degrees divisible by 6. Inner vertices have degree 6, so a divisible set takes whole gadgets; on each copy the chosen terms sum to zero, so by `zsf` it is empty.
 - `not_afk_six : ¬ AFKConjecture 6`.
 
+## Challenge and Solution
+
+`Challenge.lean` states the refutation with no new definitions (`AFK.not_afk_six`, proof `sorry`), and `Solution.lean` proves the same statement from the development above. `comparator.json` and `formalization.yaml` are in the layout of the Palomar registry; the workflow `palomar-preflight` runs Palomar's own mechanical check (Lean kernel plus two independent kernels) on a clean runner.
+
 ## Check it yourself
 
     lake exe cache get
