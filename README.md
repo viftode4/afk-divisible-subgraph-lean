@@ -4,7 +4,7 @@
 
 > every loopless multigraph with `n ≥ 3` vertices and more than `(k − 1)·n` edges has a nonempty subgraph in which every degree is divisible by `k`.
 
-The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·265 + 1 edges** in which no nonempty set of edges has all degrees divisible by 6. This is the statement of Bo Ning, arXiv:2612.06621, whose construction uses the zero-sumfree sequence of length 76 in `(ℤ/6)^15` of Gao, Geroldinger, Wang and Zeng, arXiv:2611.24775 (both unrefereed preprints). Here the graph and the whole argument are checked by the Lean kernel, down to the zero-sumfreeness of the 76 terms.
+The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·265 + 1 edges** in which no nonempty set of edges has all degrees divisible by 6. This is the counterexample of Bo Ning, arXiv:2612.06621, which uses a zero-sumfree sequence of length 76 in `(ℤ/6)^15` obtained from the construction of Gao, Geroldinger, Wang and Zeng, arXiv:2611.24775 (both unrefereed preprints). Here the graph and the whole argument are checked by the Lean kernel, down to the zero-sumfreeness of the 76 terms.
 
 ## What the Lean file states and proves
 
@@ -21,8 +21,12 @@ The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·26
 
 `AxiomCheck.lean` prints `#print axioms` for `zsf`, `no_divisible` and `not_afk_six`. The GitHub workflow `check` runs the same on a clean runner (manual dispatch). Toolchain `leanprover/lean4:v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Building the module takes about one minute of CPU.
 
+## Relation to the preprint
+
+`Sp` is the sequence S′ of Section 4 of arXiv:2612.06621 (the 76-term sequence S of Gao, Geroldinger, Wang and Zeng specialised to exponent 6, with the change of coordinates `u ↦ u + f₁ + f₂ + f₃`). A script rebuilt S′ from the preprint's description and it agrees with the rows of `Sp` term by term, in the same order. The graph is the multigraph of Theorem 3(i) at `t = 6`: 15 coordinate vertices and 29 path vertices per copy, one shared vertex, `44·6 + 1 = 265` vertices and `221·6 = 1326` edges. Each term that is neither a unit vector nor a sum of two unit vectors is a path on `⌈(d − 2)/4⌉` new vertices (`d` its weight), as in Claim 1 there; the gadget lists in `baseGad` were written for this check. The proofs of zero-sumfreeness and of the absence of divisible subgraphs are our own and are checked here by the Lean kernel.
+
 ## What this does not claim
 
-It formalizes the graph-level counterexample for `k = 6` only. The theorem is about the graph built from the 76 rows of `Sp` as they are written in the Lean file: that these rows are zero-sumfree, and that the graph has no nonempty divisible subgraph, are proved here and not taken from the preprints. The gadget graph is our own realization of a construction with the parameters in Ning's abstract; the preprint's own graph may differ in details. The positive cases of the conjecture are not touched.
+Only the multigraph counterexample for `k = 6` is formalized. The preprint's simple and simple bipartite counterexamples, its general reduction from zero-sumfree sequences to counterexamples for every `k`, and the positive cases of the conjecture are not touched.
 
 Made by SLIME
