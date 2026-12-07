@@ -1,5 +1,5 @@
 name = "afk_divisible_subgraph_lean"
-defaultTargets = ["MathlibExt", "AxiomCheck"]
+defaultTargets = ["MathlibExt", "MathlibExtTest", "AxiomCheck"]
 
 [leanOptions]
 autoImplicit = false
@@ -16,6 +16,10 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 [[lean_lib]]
 name = "MathlibExt"
 globs = ["MathlibExt.+"]
+
+[[lean_lib]]
+name = "MathlibExtTest"
+globs = ["MathlibExtTest.+"]
 
 [[lean_lib]]
 name = "AxiomCheck"

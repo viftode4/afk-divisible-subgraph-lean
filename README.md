@@ -17,7 +17,7 @@ The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·26
 ## Check it yourself
 
     lake exe cache get
-    lake build            # builds the module and AxiomCheck, which prints the axioms
+    lake build            # builds the module, MathlibExtTest and AxiomCheck (prints the axioms)
 
 `AxiomCheck.lean` prints `#print axioms` for `zsf`, `no_divisible` and `not_afk_six`. The GitHub workflow `check` runs the same on a clean runner (manual dispatch). Toolchain `leanprover/lean4:v4.36.0`, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Building the module takes about one minute of CPU.
 
