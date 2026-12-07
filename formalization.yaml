@@ -84,22 +84,23 @@ status:
 automation:
   methods:
     - method: "autonomous"
-      models: ["SLIME's language models (not itemised)"]
-      framework: "SLIME"
+      models: ["Claude (Anthropic); several models, per-session model not recorded"]
+      framework: "Claude Code (Anthropic), in the SLIME multi-agent environment"
       tool_setup: >-
-        SLIME, an autonomous system directed by Vlad George Iftode, wrote the Lean statement,
-        the graph construction, the dynamic-programming proof and this metadata, compiling with
-        Lean 4.36.0 and Mathlib on local machines and on a GitHub Actions runner. Python scripts
-        generated the term list Sp and the gadget lists and cross-checked them against the preprint.
+        The Lean statement, the graph construction, the dynamic-programming proof and this
+        metadata were written by Claude agents and compiled with Lean 4.36.0 and Mathlib on a
+        local machine and on a GitHub Actions runner. Python scripts generated the term list Sp
+        and the gadget lists and cross-checked them against the preprint.
       cost:
-        wall_time: "about one day of elapsed work"
+        wall_time: "about one day across sessions"
         spend_usd: "subscription-based"
         hardware: "local 8-core machine and GitHub-hosted runner"
-      prompting_notes: "n/a"
+      prompting_notes: "Open-ended standing goal from the maintainer; the agents chose the lead and the proof route."
   spend_usd: "subscription-based"
   notes: >-
-    A human directs SLIME and is responsible for the repository; the Lean text, scripts and
-    metadata were produced by SLIME without line-by-line human editing.
+    The problem was chosen by the maintainer's agents from a recent preprint; the Lean text is
+    AI-generated and mechanically verified: no sorry, axioms limited to propext, Classical.choice
+    and Quot.sound.
 
 fidelity:
   divergences: >-
@@ -113,12 +114,15 @@ fidelity:
 review:
   status: "self-assessed"
   reviewers:
-    - "none"
+    - "Claude agents of the SLIME environment, acting for the maintainer (self-check only)"
   notes: >-
-    No human or independent review. The repository was built on a clean GitHub Actions runner,
-    with #print axioms reporting only propext, Classical.choice and Quot.sound. The statement was
-    compared with the preprint's Conjecture 1 and Theorem 3(i) at t = 6, and the vertex and edge
-    counts (265, 1326) and the term list were checked against the preprint by a script.
+    No independent human review has been performed. The statement was compared with the preprint's
+    Conjecture 1 and Theorem 3(i) at t = 6, and the vertex and edge counts (265, 1326) and the term
+    list were checked against the preprint by a script. The repository was built on a clean GitHub
+    Actions runner, with #print axioms reporting only propext, Classical.choice and Quot.sound.
+    The mathematical result is Bo Ning's; no novelty is claimed for the mathematics, only for the
+    machine-checked graph-level formalization (no earlier Lean version found in formal-conjectures,
+    Palomar or GitHub code search on 7 Dec 2026).
 
 alignment:
   namespace: "AFK"
