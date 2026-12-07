@@ -29,8 +29,12 @@ The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·26
 
 `Sp` is the sequence S′ of Section 4 of arXiv:2612.06621 (the 76-term sequence S of Gao, Geroldinger, Wang and Zeng specialised to exponent 6, with the change of coordinates `u ↦ u + f₁ + f₂ + f₃`). A script rebuilt S′ from the preprint's description and it agrees with the rows of `Sp` term by term, in the same order. The graph is the multigraph of Theorem 3(i) at `t = 6`: 15 coordinate vertices and 29 path vertices per copy, one shared vertex, `44·6 + 1 = 265` vertices and `221·6 = 1326` edges. Each term that is neither a unit vector nor a sum of two unit vectors is a path on `⌈(d − 2)/4⌉` new vertices (`d` its weight), as in Claim 1 there; the gadget lists in `baseGad` were written for this check. The proofs of zero-sumfreeness and of the absence of divisible subgraphs are our own and are checked here by the Lean kernel.
 
+## General bridge (branch `general-bridge`)
+
+`MathlibExt/Combinatorics/AlonFriedlandKalaiBridge.lean` proves the multigraph reduction for every `k ≥ 3`: `not_afk_of_zsf` says that a zero-sumfree sequence of length `m > r (k − 1)` in `(ℤ/k)^r` gives a loopless multigraph with more than `(k − 1) n` edges, `n ≥ 3` vertices and no nonempty subgraph with all degrees divisible by `k`; `not_afk_of_zsf_zmod` states it for `ZMod k`. No parity hypothesis is needed (a shared hub vertex absorbs any surplus degree). Both depend only on `propext`, `Classical.choice`, `Quot.sound`. It does not yet give a new `k`: it needs an explicit zero-sumfree sequence, and the Gao–Geroldinger–Wang–Zeng sequences for other `k` are not formalized here.
+
 ## What this does not claim
 
-Only the multigraph counterexample for `k = 6` is formalized. The preprint's simple and simple bipartite counterexamples, its general reduction from zero-sumfree sequences to counterexamples for every `k`, and the positive cases of the conjecture are not touched.
+The preprint's simple and simple bipartite counterexamples and the positive cases of the conjecture are not touched. On `main` only the multigraph counterexample for `k = 6` is formalized.
 
 Made by SLIME
