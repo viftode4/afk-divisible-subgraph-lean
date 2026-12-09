@@ -690,8 +690,8 @@ lemma spSmall_lt (j i : ℕ) (hj : j < 76) (hi : i < 15) : spSmall j i < 6 := by
   · simp [spSmall, h, Nat.mod_lt _ (by decide : 0 < 6)]
   · simpa [spSmall, h] using sp_lt j hj i hi
 
-/-- The 76 gadgets, one per term of the transformed sequence, as lists of edges on 44 base vertices. Vertices
-`0`–`14` are the coordinate vertices, `15` is the shared padding vertex, and `16`–`43` are the
+/-- The 76 gadgets, one per transformed term, as lists of edges on 44 base vertices.
+Vertices `0`–`14` are the coordinate vertices, `15` is the shared padding vertex, and `16`–`43` are the
 inner vertices (every inner vertex has degree 6 in the 6 copies together). -/
 def baseGad : List (List (ℕ × ℕ)) :=
   [[(16, 0), (16, 1), (16, 2), (16, 3), (16, 3), (16, 17), (17, 3), (17, 3), (17, 15),
@@ -1199,7 +1199,8 @@ theorem no_divisible (T : Finset Edge) (hT : T.Nonempty) :
         · simp [hs])
     have hsum : (∑ j : Fin 76, if selb c j = true then spSmall j.val i else 0) =
         ∑ j ∈ Finset.range 76, (fun i j => if xc c j then spSmall j i else 0) i j := by
-      rw [← Fin.sum_univ_eq_sum_range (fun j => (fun i j => if xc c j then spSmall j i else 0) i j) 76]
+      rw [← Fin.sum_univ_eq_sum_range
+        (fun j => (fun i j => if xc c j then spSmall j i else 0) i j) 76]
       apply Finset.sum_congr rfl
       intro j _
       simp [xc]
