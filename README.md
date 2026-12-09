@@ -34,3 +34,20 @@ The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·26
 Only the multigraph counterexample for `k = 6` is formalized. The preprint's simple and simple bipartite counterexamples, its general reduction from zero-sumfree sequences to counterexamples for every `k`, and the positive cases of the conjecture are not touched.
 
 Made by SLIME
+
+## A smaller multigraph
+
+The 259-vertex construction in
+[`MathlibExt/Combinatorics/AlonFriedlandKalaiSmall.lean`](MathlibExt/Combinatorics/AlonFriedlandKalaiSmall.lean)
+starts from Ning’s sequence `S′`. In zero-based coordinates, replace coordinate
+`13` of each term by `x₁₃ + x₁₂ + 4x₁₄` modulo six. This change is invertible
+and leaves the sequence zero-sumfree. The new representatives need 28 path
+vertices per copy, down from 29. Each copy therefore has 43 vertices outside
+the shared terminal and 216 edges. Six copies have **259 vertices and 1296
+edges**, exactly (5 \cdot 259 + 1). The construction improves the witness
+size in Ning’s Theorem 3(i) at `t = 6`. The least possible size is open here.
+
+Run `python3 certificates/check_afk_259.py` from the repository root to verify
+the concrete gadget data. It recovers the original sequence from the graph’s
+degree residues, checks that the original sequence is zero-sumfree, and
+checks the graph counts and degree-six connectivity of the gadgets.
