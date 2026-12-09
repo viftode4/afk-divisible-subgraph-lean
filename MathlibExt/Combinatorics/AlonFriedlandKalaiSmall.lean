@@ -690,7 +690,7 @@ lemma spSmall_lt (j i : ℕ) (hj : j < 76) (hi : i < 15) : spSmall j i < 6 := by
   · simp [spSmall, h, Nat.mod_lt _ (by decide : 0 < 6)]
   · simpa [spSmall, h] using sp_lt j hj i hi
 
-/-- The 76 gadgets, one per term of `Sp`, as lists of edges on 44 base vertices. Vertices
+/-- The 76 gadgets, one per term of the transformed sequence, as lists of edges on 44 base vertices. Vertices
 `0`–`14` are the coordinate vertices, `15` is the shared padding vertex, and `16`–`43` are the
 inner vertices (every inner vertex has degree 6 in the 6 copies together). -/
 def baseGad : List (List (ℕ × ℕ)) :=
@@ -836,7 +836,7 @@ theorem bf_chain : ∀ g ∈ baseGad, ∀ t < g.length, t + 1 < g.length →
 /-- Every inner base vertex has degree 6 over the 76 gadgets. -/
 theorem bf_deg : ∀ v < 44, 16 ≤ v → sumR (fun j => bcnt v (bg j)) 76 = 6 := by decide +kernel
 
-/-- The degree of a coordinate vertex in a gadget is the corresponding coordinate of `Sp` mod 6. -/
+/-- The degree of a coordinate vertex in a gadget is the transformed term coordinate mod 6. -/
 theorem bf_self : ∀ j < 76, ∀ i < 15, bcnt i (bg j) % 6 = spSmall j i := by decide +kernel
 
 /-- The 76 gadgets have 216 edges together. -/
@@ -1219,7 +1219,7 @@ theorem no_divisible (T : Finset Edge) (hT : T.Nonempty) :
         (fun j => if xc c j then spSmall j 13 else 0)
         (fun j => fx (xc c) 13 j + fx (xc c) 12 j + 4 * fx (xc c) 14 j) (by
           intro j _
-          cases hj : xc c j <;> simp [spSmall, fx, hj, Nat.mod_mod])
+          cases hj : xc c j <;> simp [spSmall, fx, hj])
       rw [hmod, Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.mul_sum] at h13
       omega
     · simpa [spSmall, fx, h] using hsel c i hi

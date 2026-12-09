@@ -44,10 +44,18 @@ starts from Ning’s sequence `S′`. In zero-based coordinates, replace coordin
 and leaves the sequence zero-sumfree. The new representatives need 28 path
 vertices per copy, down from 29. Each copy therefore has 43 vertices outside
 the shared terminal and 216 edges. Six copies have **259 vertices and 1296
-edges**, exactly (5 \cdot 259 + 1). The construction improves the witness
-size in Ning’s Theorem 3(i) at `t = 6`. The least possible size is open here.
+edges**, exactly `5 · 259 + 1`. The construction improves the witness
+size in Ning’s Theorem 3(i) at `t = 6`. The least possible size remains undetermined.
 
 Run `python3 certificates/check_afk_259.py` from the repository root to verify
 the concrete gadget data. It recovers the original sequence from the graph’s
 degree residues, checks that the original sequence is zero-sumfree, and
 checks the graph counts and degree-six connectivity of the gadgets.
+
+With `t` copies the counts are `43t + 1` vertices and `216t` edges. The
+same zero-sum argument applies independently on each copy’s coordinate
+vertices. Padding with vertices of degree five gives, for every `n ≥ 44`,
+a graph of order `n` with `5n + floor((n − 1)/43) − 5` edges and no nonempty
+6-divisible subgraph. This improves the asymptotic lower bound in Ning’s
+Section 4 from `5 + 1/44` to `5 + 1/43` edges per vertex. The Lean file checks
+the explicit case `t = 6`.
