@@ -34,3 +34,8 @@ The counterexample is a loopless multigraph with **265 vertices and 1326 = 5·26
 Only the multigraph counterexample for `k = 6` is formalized. The preprint's simple and simple bipartite counterexamples, its general reduction from zero-sumfree sequences to counterexamples for every `k`, and the positive cases of the conjecture are not touched.
 
 Made by SLIME
+
+## Smaller simple bipartite construction
+
+See [the bipartite certificate](bipartite/README.md) for the 667-vertex
+construction and the replay commands.

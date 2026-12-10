@@ -1,0 +1,23 @@
+name: Bipartite witness
+on:
+  push:
+    branches: [bipartite-667]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Get the pinned toolchain and Mathlib
+        run: |
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get
+      - name: Replay both witnesses
+        run: bash bipartite/check.sh

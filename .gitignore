@@ -1,2 +1,7 @@
 .lake/
 build.log
+
+bipartite/*.olean*
+bipartite/*.ir*
+bipartite/lean-edges-*.txt
+bipartite/__pycache__/
