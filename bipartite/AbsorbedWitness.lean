@@ -12,12 +12,12 @@ set_option maxRecDepth 100000
 
 abbrev FullEdge := Edge ⊕ PadEdge
 
-def padA (v : Fin 7) : Fin 667 := ⟨90 + v.val, by have := v.isLt; omega⟩
+def padA (v : Fin 7) : Fin 643 := ⟨90 + v.val, by have := v.isLt; omega⟩
 
 def rowNumber (i : Fin 6) (j : Fin 5) : ℕ := 5*i.val+j.val
 
-def padB (i : Fin 6) (j : Fin 5) : Fin 667 :=
-  ⟨if rowNumber i j < 4 then 97 + rowNumber i j else 637 + rowNumber i j, by
+def padB (i : Fin 6) (j : Fin 5) : Fin 643 :=
+  ⟨if rowNumber i j < 4 then 97 + rowNumber i j else 613 + rowNumber i j, by
     have hi := i.isLt
     have hj := j.isLt
     unfold rowNumber
@@ -26,8 +26,8 @@ def padB (i : Fin 6) (j : Fin 5) : Fin 667 :=
 lemma padB_inj (i i' : Fin 6) (j j' : Fin 5) (h : padB i j = padB i' j') :
     i = i' ∧ j = j' := by
   have he := congrArg Fin.val h
-  change (if rowNumber i j < 4 then 97 + rowNumber i j else 637 + rowNumber i j) =
-    (if rowNumber i' j' < 4 then 97 + rowNumber i' j' else 637 + rowNumber i' j') at he
+  change (if rowNumber i j < 4 then 97 + rowNumber i j else 613 + rowNumber i j) =
+    (if rowNumber i' j' < 4 then 97 + rowNumber i' j' else 613 + rowNumber i' j') at he
   have hi := i.isLt
   have hi' := i'.isLt
   have hj := j.isLt
@@ -35,31 +35,31 @@ lemma padB_inj (i i' : Fin 6) (j j' : Fin 5) (h : padB i j = padB i' j') :
   unfold rowNumber at he
   refine ⟨Fin.ext ?_, Fin.ext ?_⟩ <;> split at he <;> split at he <;> omega
 
-def fullA : FullEdge → Fin 667
+def fullA : FullEdge → Fin 643
   | .inl e => ⟨endA e, (endA_lt e).trans (by decide)⟩
   | .inr e => padA (port e.1 e.2.2)
 
-def fullB : FullEdge → Fin 667
+def fullB : FullEdge → Fin 643
   | .inl e => ⟨endB e, (endB_lt e).trans (by decide)⟩
   | .inr e => padB e.1 e.2.1
 
-def fullEnds (e : FullEdge) : Sym2 (Fin 667) := s(fullA e, fullB e)
+def fullEnds (e : FullEdge) : Sym2 (Fin 643) := s(fullA e, fullB e)
 
-def liftCore (v : Fin 641) : Fin 667 := ⟨v.val, v.isLt.trans (by decide)⟩
+def liftCore (v : Fin 617) : Fin 643 := ⟨v.val, v.isLt.trans (by decide)⟩
 
-lemma mem_base (e : Edge) (v : Fin 641) :
+lemma mem_base (e : Edge) (v : Fin 617) :
     liftCore v ∈ fullEnds (.inl e) ↔ v ∈ ends e := by
   rw [mem_ends]
   simp [fullEnds, fullA, fullB, liftCore, Sym2.mem_iff, Fin.ext_iff]
 
-lemma no_shared_pad (e : PadEdge) (v : Fin 641) (h : v.val < 90 ∨ 101 ≤ v.val) :
+lemma no_shared_pad (e : PadEdge) (v : Fin 617) (h : v.val < 90 ∨ 101 ≤ v.val) :
     liftCore v ∉ fullEnds (.inr e) := by
   simp only [fullEnds, fullA, fullB, liftCore, Sym2.mem_iff, Fin.ext_iff, padA, padB]
   have hp := (port e.1 e.2.2).isLt
   have hv := v.isLt
   split_ifs <;> omega
 
-lemma degree_base (T : Finset FullEdge) (v : Fin 641) (h : v.val < 90 ∨ 101 ≤ v.val) :
+lemma degree_base (T : Finset FullEdge) (v : Fin 617) (h : v.val < 90 ∨ 101 ≤ v.val) :
     (T.filter (fun e => liftCore v ∈ fullEnds e)).card =
     (T.toLeft.filter (fun e => v ∈ ends e)).card := by
   have heq : T.filter (fun e => liftCore v ∈ fullEnds e) =
@@ -70,7 +70,7 @@ lemma degree_base (T : Finset FullEdge) (v : Fin 641) (h : v.val < 90 ∨ 101 �
     | inr e => simp [no_shared_pad e v h]
   rw [heq, Finset.card_map]
 
-lemma degree_pad (T : Finset FullEdge) (hempty : T.toLeft = ∅) (v : Fin 667) :
+lemma degree_pad (T : Finset FullEdge) (hempty : T.toLeft = ∅) (v : Fin 643) :
     (T.filter (fun e => v ∈ fullEnds e)).card =
     (T.toRight.filter (fun e => v ∈ fullEnds (.inr e))).card := by
   have heq : T.filter (fun e => v ∈ fullEnds e) =
@@ -95,7 +95,7 @@ lemma pad_r_mem (i : Fin 6) (j : Fin 5) (e : PadEdge) :
   have hn : padB i j ≠ padA (port e.1 e.2.2) := by
     intro he
     have hv := congrArg Fin.val he
-    change (if rowNumber i j < 4 then 97 + rowNumber i j else 637 + rowNumber i j) =
+    change (if rowNumber i j < 4 then 97 + rowNumber i j else 613 + rowNumber i j) =
       90 + (port e.1 e.2.2).val at hv
     have hp := (port e.1 e.2.2).isLt
     split at hv <;> omega
@@ -107,7 +107,7 @@ lemma pad_r_mem (i : Fin 6) (j : Fin 5) (e : PadEdge) :
     rw [he,hj]
 
 theorem full_empty (T : Finset FullEdge)
-    (divisible : ∀ v : Fin 667, 6 ∣ (T.filter (fun e => v ∈ fullEnds e)).card) :
+    (divisible : ∀ v : Fin 643, 6 ∣ (T.filter (fun e => v ∈ fullEnds e)).card) :
     T = ∅ := by
   have hbase : T.toLeft = ∅ := by
     by_contra hn
@@ -127,8 +127,8 @@ theorem full_empty (T : Finset FullEdge)
   | inl e => simpa [hbase] using (Finset.mem_toLeft.mpr he)
   | inr e => simpa [hpad] using (Finset.mem_toRight.mpr he)
 
-theorem full_card : Fintype.card FullEdge = 3336 := by
-  change Fintype.card (Edge ⊕ PadEdge) = 3336
+theorem full_card : Fintype.card FullEdge = 3216 := by
+  change Fintype.card (Edge ⊕ PadEdge) = 3216
   rw [Fintype.card_sum, card_edge]
   decide
 
@@ -153,7 +153,7 @@ lemma sortLowBits_perm (n : ℕ) (keys : List ℕ) : (sortLowBits n keys).Perm k
     exact List.perm_append_comm.trans ((List.filter_append_perm (fun k => k.testBit n) _).trans ih)
 
 lemma nodupBase : (baseTags.map basePair).Nodup := by
-  let code (p : ℕ × ℕ) := 116 * p.1 + p.2
+  let code (p : ℕ × ℕ) := 112 * p.1 + p.2
   let keys := (baseTags.map basePair).map code
   let sorted := sortLowBits 15 keys
   have hs : List.IsChain (· < ·) sorted := by decide +kernel
@@ -186,14 +186,14 @@ lemma corePair_injective : Function.Injective (fun e : Edge => (endA e, endB e))
   let a' := basePair (j'.val,t'.val)
   have he₁ : emb c.val a.1 = emb c'.val a'.1 := congrArg Prod.fst eq
   have he₂ : emb c.val a.2 = emb c'.val a'.2 := congrArg Prod.snd eq
-  have hb : a.1 < 116 ∧ a.2 < 116 := by
+  have hb : a.1 < 112 ∧ a.2 < 112 := by
     have h := bg_valid j.val j.isLt _ (getD_mem' (bg j.val) (0,0) t.val t.isLt)
     exact ⟨h.1,h.2.1⟩
-  have hb' : a'.1 < 116 ∧ a'.2 < 116 := by
+  have hb' : a'.1 < 112 ∧ a'.2 < 112 := by
     have h := bg_valid j'.val j'.isLt _ (getD_mem' (bg j'.val) (0,0) t'.val t'.isLt)
     exact ⟨h.1,h.2.1⟩
   have hcopy : c = c' := by
-    have go (x y : ℕ) (hx : x < 116) (hy : y < 116) (h : 26 ≤ x)
+    have go (x y : ℕ) (hx : x < 112) (hy : y < 112) (h : 26 ≤ x)
         (he : emb c.val x = emb c'.val y) : c = c' := by
       have hp := inner_emb_ge c.val x h
       have hp' := emb_lt c.val x c.isLt hx
@@ -245,7 +245,7 @@ lemma ordered_injective : Function.Injective (fun e => (fullA e,fullB e)) := by
       have hb := congrArg (fun q => (Prod.snd q).val) h
       change endA e = 90 + (port f.1 f.2.2).val at ha
       change endB e = (if rowNumber f.1 f.2.1 < 4 then 97 + rowNumber f.1 f.2.1
-        else 637 + rowNumber f.1 f.2.1) at hb
+        else 613 + rowNumber f.1 f.2.1) at hb
       have hv := (port f.1 f.2.2).isLt
       have hb' := endB_lt e
       rcases core_private e with hp | hp | hp
@@ -260,7 +260,7 @@ lemma ordered_injective : Function.Injective (fun e => (fullA e,fullB e)) := by
       have hb := congrArg (fun q => (Prod.snd q).val) h.symm
       change endA f = 90 + (port e.1 e.2.2).val at ha
       change endB f = (if rowNumber e.1 e.2.1 < 4 then 97 + rowNumber e.1 e.2.1
-        else 637 + rowNumber e.1 e.2.1) at hb
+        else 613 + rowNumber e.1 e.2.1) at hb
       have hv := (port e.1 e.2.2).isLt
       have hb' := endB_lt f
       rcases core_private f with hp | hp | hp
@@ -282,19 +282,19 @@ lemma ordered_injective : Function.Injective (fun e => (fullA e,fullB e)) := by
 
 -- Filled in from the right endpoints of the one-copy certificate.
 def baseRight (v : ℕ) : Bool :=
-  if v < 26 then decide (22 ≤ v) else ([27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 86, 87, 88, 89, 90, 92, 93, 94, 96, 97, 98, 100, 101, 103, 104, 105, 106, 107, 108, 109, 111, 112, 113, 114, 115] : List ℕ).contains v
+  if v < 26 then decide (22 ≤ v) else ([27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 83, 84, 85, 87, 88, 89, 91, 92, 94, 95, 96, 97, 98, 99, 101, 102, 103, 104, 105, 107, 108, 109, 110, 111] : List ℕ).contains v
 
-def rightColor (v : Fin 667) : Bool :=
+def rightColor (v : Fin 643) : Bool :=
   if v.val < 97 then false
   else if v.val < 101 then true
-  else if v.val < 641 then baseRight (26 + (v.val - 101) % 90)
+  else if v.val < 617 then baseRight (26 + (v.val - 101) % 86)
   else true
 
-lemma emb_color (c a : ℕ) (hc : c < 6) (ha : a < 116) :
+lemma emb_color (c a : ℕ) (hc : c < 6) (ha : a < 112) :
     rightColor ⟨emb c a, (emb_lt c a hc ha).trans (by decide)⟩ = baseRight a := by
   unfold rightColor
   change (if emb c a < 97 then false else if emb c a < 101 then true
-    else if emb c a < 641 then baseRight (26 + (emb c a - 101) % 90)
+    else if emb c a < 617 then baseRight (26 + (emb c a - 101) % 86)
     else true) = baseRight a
   unfold emb
   split_ifs with h₁ h₂ h₃ h₄ h₅ <;> try omega
@@ -348,13 +348,13 @@ lemma ends_injective : Function.Injective fullEnds := by
     change rightColor (fullA e) = rightColor (fullB f) at hcolor
     simp [he,hf] at hcolor
 
-theorem witness667 :
-    Fintype.card (Fin 667) = 667 ∧ Fintype.card FullEdge = 3336 ∧
+theorem witness643 :
+    Fintype.card (Fin 643) = 643 ∧ Fintype.card FullEdge = 3216 ∧
     Function.Injective fullEnds ∧
     (∀ e, ¬ (fullEnds e).IsDiag) ∧
     (∀ e, rightColor (fullA e) = false ∧ rightColor (fullB e) = true) ∧
     (∀ T : Finset FullEdge, T.Nonempty →
-      ∃ v : Fin 667, ¬ 6 ∣ (T.filter (fun e => v ∈ fullEnds e)).card) := by
+      ∃ v : Fin 643, ¬ 6 ∣ (T.filter (fun e => v ∈ fullEnds e)).card) := by
   refine ⟨by simp, full_card, ends_injective, ?_, colors, ?_⟩
   · intro e he
     have h := congrArg rightColor (Sym2.mk_isDiag_iff.mp he)
@@ -364,6 +364,6 @@ theorem witness667 :
     push Not at h
     exact (Finset.nonempty_iff_ne_empty.mp hT) (full_empty T h)
 
-#print axioms witness667
+#print axioms witness643
 
 end AFKAbsorbed

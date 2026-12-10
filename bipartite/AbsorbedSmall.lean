@@ -15,36 +15,36 @@ def oneInclusion : OneEdge ↪ FullEdge where
     intro x y heq
     cases x <;> cases y <;> simp_all
 
-def oneVertex : Fin 142 ↪ Fin 667 where
-  toFun v := ⟨if v.val < 15 then v.val else if v.val < 116 then v.val + 75 else v.val + 525,
+def oneVertex : Fin 138 ↪ Fin 643 where
+  toFun v := ⟨if v.val < 15 then v.val else if v.val < 112 then v.val + 75 else v.val + 505,
     by have hv := v.isLt; split_ifs <;> omega⟩
   inj' := by
     intro a b h
     have hh := congrArg Fin.val h
-    change (if a.val < 15 then a.val else if a.val < 116 then a.val + 75 else a.val + 525) =
-      (if b.val < 15 then b.val else if b.val < 116 then b.val + 75 else b.val + 525) at hh
+    change (if a.val < 15 then a.val else if a.val < 112 then a.val + 75 else a.val + 505) =
+      (if b.val < 15 then b.val else if b.val < 112 then b.val + 75 else b.val + 505) at hh
     apply Fin.ext
     split_ifs at hh <;> omega
 
-def oneA : OneEdge → Fin 142
+def oneA : OneEdge → Fin 138
   | .inl e => ⟨(basePair (e.1.val,e.2.val)).1,
       (bg_valid _ e.1.isLt _ (getD_mem' _ (0,0) _ e.2.isLt)).1.trans (by decide)⟩
   | .inr e => ⟨15 + (port e.1 e.2.2).val, by have := (port e.1 e.2.2).isLt; omega⟩
 
-def oneB : OneEdge → Fin 142
+def oneB : OneEdge → Fin 138
   | .inl e => ⟨(basePair (e.1.val,e.2.val)).2,
       (bg_valid _ e.1.isLt _ (getD_mem' _ (0,0) _ e.2.isLt)).2.1.trans (by decide)⟩
   | .inr e => ⟨if rowNumber e.1 e.2.1 < 4 then 22 + rowNumber e.1 e.2.1
-      else 112 + rowNumber e.1 e.2.1, by
+      else 108 + rowNumber e.1 e.2.1, by
     have := e.1.isLt
     have := e.2.1.isLt
     unfold rowNumber
     split <;> omega⟩
 
-def oneEnds (e : OneEdge) : Sym2 (Fin 142) := s(oneA e,oneB e)
+def oneEnds (e : OneEdge) : Sym2 (Fin 138) := s(oneA e,oneB e)
 
-theorem oneVertex_emb (a : ℕ) (ha : a < 116) : (oneVertex ⟨a, ha.trans (by decide)⟩).val = emb 0 a := by
-  change (if a < 15 then a else if a < 116 then a + 75 else a + 525) = _
+theorem oneVertex_emb (a : ℕ) (ha : a < 112) : (oneVertex ⟨a, ha.trans (by decide)⟩).val = emb 0 a := by
+  change (if a < 15 then a else if a < 112 then a + 75 else a + 505) = _
   unfold emb
   split_ifs <;> omega
 
@@ -57,7 +57,7 @@ theorem oneA_correct (e : OneEdge) : oneVertex (oneA e) = fullA (oneInclusion e)
     apply Fin.ext
     have hp := (port e.1 e.2.2).isLt
     change (if 15 + (port e.1 e.2.2).val < 15 then _ else
-      if 15 + (port e.1 e.2.2).val < 116 then 15 + (port e.1 e.2.2).val + 75 else _) = _
+      if 15 + (port e.1 e.2.2).val < 112 then 15 + (port e.1 e.2.2).val + 75 else _) = _
     change _ = 90 + _
     split_ifs <;> omega
 
@@ -72,19 +72,19 @@ theorem oneB_correct (e : OneEdge) : oneVertex (oneB e) = fullB (oneInclusion e)
     have h2 := e.2.1.isLt
     let r := rowNumber e.1 e.2.1
     have hr : r < 30 := by dsimp [r, rowNumber]; omega
-    let b := if r < 4 then 22+r else 112+r
-    change (if b < 15 then b else if b < 116 then b+75 else b+525) =
-      (if r < 4 then 97+r else 637+r)
+    let b := if r < 4 then 22+r else 108+r
+    change (if b < 15 then b else if b < 112 then b+75 else b+505) =
+      (if r < 4 then 97+r else 613+r)
     dsimp [b]
     split_ifs <;> omega
 
-theorem one_inc (e : OneEdge) (v : Fin 142) :
+theorem one_inc (e : OneEdge) (v : Fin 138) :
     oneVertex v ∈ fullEnds (oneInclusion e) ↔ v ∈ oneEnds e := by
   simp only [fullEnds, oneEnds, ← oneA_correct, ← oneB_correct, Sym2.mem_iff,
     oneVertex.injective.eq_iff]
 
 theorem one_empty (T : Finset OneEdge)
-    (divisible : ∀ v : Fin 142, 6 ∣ (T.filter fun e => v ∈ oneEnds e).card) : T = ∅ := by
+    (divisible : ∀ v : Fin 138, 6 ∣ (T.filter fun e => v ∈ oneEnds e).card) : T = ∅ := by
   have large := full_empty (T.map oneInclusion) (fun v => by
     by_cases h : v ∈ Set.range oneVertex
     · obtain ⟨u, rfl⟩ := h
@@ -100,12 +100,12 @@ theorem one_empty (T : Finset OneEdge)
       simp [heq])
   simpa using large
 
-theorem witness142 :
-    Fintype.card (Fin 142) = 142 ∧ Fintype.card OneEdge = 706 ∧
+theorem witness138 :
+    Fintype.card (Fin 138) = 138 ∧ Fintype.card OneEdge = 686 ∧
     Function.Injective oneEnds ∧
-    (∃ color : Fin 142 → Bool, ∀ e : OneEdge, color (oneA e) ≠ color (oneB e)) ∧
+    (∃ color : Fin 138 → Bool, ∀ e : OneEdge, color (oneA e) ≠ color (oneB e)) ∧
     ∀ T : Finset OneEdge, T.Nonempty →
-      ∃ v : Fin 142, ¬ 6 ∣ (T.filter (fun e => v ∈ oneEnds e)).card := by
+      ∃ v : Fin 138, ¬ 6 ∣ (T.filter (fun e => v ∈ oneEnds e)).card := by
   refine ⟨Fintype.card_fin _, ?_, ?_, ?_, ?_⟩
   · rw [Fintype.card_sum]
     decide +kernel
@@ -123,6 +123,6 @@ theorem witness142 :
     by_contra! h
     exact hT.ne_empty (one_empty T h)
 
-#print axioms witness142
+#print axioms witness138
 
 end AFKAbsorbed

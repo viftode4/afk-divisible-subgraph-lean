@@ -30,7 +30,7 @@ def absorbed_gadgets(terms):
 
 
 def main():
-    rows = [tuple(map(int, row.split())) for row in (ROOT / 'basis-90.txt').read_text().splitlines()]
+    rows = [tuple(map(int, row.split())) for row in (ROOT / 'basis-86.txt').read_text().splitlines()]
     assert len(rows) == base.RANK and all(len(row) == base.RANK for row in rows)
     base.ROWS = [tuple((i, c) for i, c in enumerate(row) if c) for row in rows]
     base.gadgets = absorbed_gadgets

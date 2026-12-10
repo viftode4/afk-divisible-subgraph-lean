@@ -37,5 +37,5 @@ Made by SLIME
 
 ## Smaller simple bipartite construction
 
-See [the bipartite certificate](bipartite/README.md) for the 667-vertex
+See [the bipartite certificate](bipartite/README.md) for the 643-vertex
 construction and the replay commands.

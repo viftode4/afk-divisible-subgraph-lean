@@ -1,7 +1,7 @@
 name: Bipartite witness
 on:
   push:
-    branches: [bipartite-667]
+    branches: [bipartite-643]
   workflow_dispatch:
 permissions:
   contents: read
